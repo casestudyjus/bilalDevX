@@ -1,6 +1,6 @@
 # Báo cáo đồ án TrinhHM_shop
 
-Cập nhật: 11/12/2026. Tài liệu mô tả trạng thái mã nguồn hiện có; các tính năng trong mẫu HTML không mặc nhiên là tính năng đã hoạt động trong ứng dụng.
+Cập nhật: 14/12/2026. Tài liệu mô tả trạng thái mã nguồn hiện có; các tính năng trong mẫu HTML không mặc nhiên là tính năng đã hoạt động trong ứng dụng.
 
 ## Tổng quan
 
@@ -58,7 +58,7 @@ Mẫu HTML/CSS/JavaScript sử dụng Bootstrap, jQuery, Roboto và Font Awesome
 
 ## Trạng thái chức năng
 
-Ứng dụng hiển thị trang chủ, cửa hàng, kết quả tìm kiếm, chi tiết sản phẩm, đăng nhập, đăng ký, giỏ hàng, đặt hàng và dashboard mẫu. Tìm kiếm lọc theo tên trong danh sách sản phẩm mẫu của Store, không truy vấn backend. Giỏ hàng mẫu được chia sẻ trong phiên giữa các màn hình, chưa lưu sau khi tải lại; trang đặt hàng phản ánh số lượng và tổng tạm tính, chưa tính thuế hoặc gửi đơn/thanh toán. Dashboard chỉ chứa dữ liệu ví dụ; theo dõi đơn hàng, đăng xuất và các mục tài khoản chưa hoạt động. Các sản phẩm trang chủ và Store cùng dẫn đến một trang chi tiết mẫu như HTML gốc. Cửa hàng có lọc giá trên dữ liệu mẫu; danh mục, kích thước và thêm vào giỏ chưa kết nối dữ liệu. Xác thực chưa được kết nối nghiệp vụ.
+Ứng dụng hiển thị trang chủ, cửa hàng, kết quả tìm kiếm, chi tiết sản phẩm, đăng nhập, đăng ký, giỏ hàng, đặt hàng và dashboard. Thẻ sản phẩm trang chủ tải tối đa tám sản phẩm từ DummyJSON, chưa liên kết đến chi tiết tương ứng. Store và tìm kiếm vẫn dùng danh sách mẫu riêng; các sản phẩm Store dẫn đến một trang chi tiết mẫu. Giỏ hàng mẫu được chia sẻ trong phiên giữa các màn hình, chưa lưu sau khi tải lại; trang đặt hàng phản ánh số lượng và tổng tạm tính, chưa tính thuế hoặc gửi đơn/thanh toán. Dashboard chỉ chứa dữ liệu ví dụ; theo dõi đơn hàng, đăng xuất và các mục tài khoản chưa hoạt động. Cửa hàng có lọc giá trên dữ liệu mẫu; danh mục, kích thước và thêm vào giỏ chưa kết nối dữ liệu. Xác thực chưa được kết nối nghiệp vụ.
 
 ## Chạy và kiểm tra
 
@@ -66,6 +66,13 @@ Sau khi cài dependencies bằng `npm install`, chạy `npm start` hoặc `npx e
 
 ## Lịch sử thay đổi
 
+- **14/12/2026:** Rà soát và gộp các chú thích trùng về attempt và việc tải lại sản phẩm.
+- **14/12/2026:** Làm rõ chú thích về kiểm tra yêu cầu bị hủy trong trường hợp tải thành công và gặp lỗi.
+- **14/12/2026:** Làm rõ chú thích về attempt, nút Try again và việc useEffect gọi lại API.
+- **14/12/2026:** Bổ sung chú thích giải thích từng bước tải và hiển thị sản phẩm DummyJSON trong code trang chủ.
+- **14/12/2026:** Làm rõ ví dụ tải sản phẩm bằng fetch, kiểm tra HTTP và danh sách trả về, bổ sung chú thích hủy yêu cầu.
+- **14/12/2026:** Rút gọn phần đọc dữ liệu DummyJSON trong trang chủ; giữ xử lý lỗi, thử lại và hủy yêu cầu khi rời màn hình.
+- **14/12/2026:** Thay dữ liệu cố định của thẻ sản phẩm trang chủ bằng dữ liệu DummyJSON (tối đa tám sản phẩm), bổ sung trạng thái tải, lỗi và thử lại; thẻ chưa liên kết đến chi tiết tương ứng.
 - **11/12/2026:** Sao chép ảnh mẫu sang `assets/images/shop/` và cập nhật các đường dẫn trong ứng dụng để không phụ thuộc vào thư mục `template/`.
 - **11/12/2026:** Bổ sung menu xổ xuống chọn nhãn ngôn ngữ và tiền tệ trong header; hiện chỉ là giao diện, chưa dịch nội dung hoặc quy đổi giá.
 - **11/12/2026:** Sửa lớp hiển thị của header và nhóm danh mục để menu All category không bị nội dung trang che khuất.
