@@ -1,6 +1,6 @@
-# Báo cáo đồ án TrinhHM_shop
+﻿# Báo cáo đồ án TrinhHM_shop
 
-Cập nhật: 15/12/2026. Tài liệu mô tả trạng thái mã nguồn hiện có; các tính năng trong mẫu HTML không mặc nhiên là tính năng đã hoạt động trong ứng dụng.
+Cập nhật: 16/12/2026. Tài liệu mô tả trạng thái mã nguồn hiện có; các tính năng trong mẫu HTML không mặc nhiên là tính năng đã hoạt động trong ứng dụng.
 
 ## Tổng quan
 
@@ -17,54 +17,60 @@ TrinhHM_shop là ứng dụng Expo/React Native hướng tới Android, iOS và 
 
 ## Cấu trúc ứng dụng
 
-| Đường dẫn | Nội dung |
-| --- | --- |
-| `src/app/_layout.tsx` | Root stack của Expo Router, ẩn header mặc định. |
-| `src/app/+html.tsx` | Tài liệu web server, đưa CSS responsive vào HTML ban đầu. |
-| `src/app/index.tsx` | Màn hình Home kết hợp header, banner, sản phẩm và footer. |
-| `src/app/signin.tsx` | Màn hình đăng nhập theo mẫu, có kiểm tra thông tin rỗng; chưa kết nối xác thực. |
-| `src/app/register.tsx` | Màn hình đăng ký theo mẫu, có lựa chọn và kiểm tra dữ liệu; chưa kết nối backend. |
-| `src/app/cart.tsx` | Giỏ hàng mẫu, có thay đổi số lượng, xóa và tính tổng tạm thời; chưa kết nối thanh toán. |
-| `src/app/place-order.tsx` | Trang đặt hàng mẫu với thông tin liên hệ, giao hàng và lựa chọn thanh toán. |
-| `src/contexts/sample-cart.tsx` | Trạng thái giỏ hàng mẫu dùng chung trong phiên giữa các màn hình. |
-| `src/app/store.tsx` | Trang cửa hàng mẫu với danh sách sản phẩm và lọc khoảng giá cục bộ. |
-| `src/app/search-result.tsx`, `src/screens/catalog-screen.tsx` | Kết quả tìm kiếm theo tên và giao diện danh sách dùng chung với Store. |
-| `src/app/product-detail.tsx` | Hiển thị ID, tên, giá và ảnh sản phẩm được truyền từ thẻ sản phẩm trang chủ. |
-| `src/app/dashboard.tsx` | Dashboard mẫu với thông tin giao hàng, thanh toán và sản phẩm trong đơn hàng. |
-| `src/app/order_complete.tsx` | Trang xác nhận và hóa đơn mẫu, chưa liên kết với giao dịch thật. |
-| `src/components/home/` | Các component trang chủ, sử dụng StyleSheet React Native và ảnh mẫu trong `assets/images/shop/`. |
-| `src/hooks/use-responsive-width*` | Hook lấy chiều rộng màn hình, có giá trị ban đầu ổn định khi render web. |
-| `assets/` | Icon ứng dụng, splash, ảnh demo Expo/React, icon tab và ảnh cửa hàng trong `assets/images/shop/`. |
-| `scripts/reset-project.js` | Script khởi tạo lại mã mẫu; có thể di chuyển hoặc xóa mã và ảnh demo theo lựa chọn người chạy. |
-| `AGENTS.md` | Quy tắc làm việc, tài liệu Expo và lệnh kiểm tra. |
+| Đường dẫn                                                     | Nội dung                                                                                          |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `src/app/_layout.tsx`                                         | Root stack của Expo Router, ẩn header mặc định.                                                   |
+| `src/app/+html.tsx`                                           | Tài liệu web server, đưa CSS responsive vào HTML ban đầu.                                         |
+| `src/app/index.tsx`                                           | Màn hình Home kết hợp header, banner, sản phẩm và footer.                                         |
+| `src/app/signin.tsx`                                          | Đăng nhập email và mật khẩu qua Firebase Authentication.                                         |
+| `src/app/register.tsx`                                        | Đăng ký email và mật khẩu qua Firebase Authentication; có kiểm tra dữ liệu và thông báo kết quả.  |
+| `src/app/cart.tsx`                                            | Giỏ hàng mẫu, có thay đổi số lượng, xóa và tính tổng tạm thời; chưa kết nối thanh toán.           |
+| `src/app/place-order.tsx`                                     | Trang đặt hàng mẫu với thông tin liên hệ, giao hàng và lựa chọn thanh toán.                       |
+| `src/services/firebase.ts`                                    | Khởi tạo Firebase app và xuất instance Firebase Authentication dùng chung.                        |
+| `src/contexts/sample-cart.tsx`                                | Trạng thái giỏ hàng mẫu dùng chung trong phiên giữa các màn hình.                                 |
+| `src/app/store.tsx`                                           | Trang cửa hàng mẫu với danh sách sản phẩm và lọc khoảng giá cục bộ.                               |
+| `src/app/search-result.tsx`, `src/screens/catalog-screen.tsx` | Kết quả tìm kiếm theo tên và giao diện danh sách dùng chung với Store.                            |
+| `src/app/product-detail.tsx`                                  | Hiển thị ID, tên, giá và ảnh sản phẩm được truyền từ thẻ sản phẩm trang chủ.                      |
+| `src/app/dashboard.tsx`                                       | Dashboard mẫu với thông tin giao hàng, thanh toán và sản phẩm trong đơn hàng.                     |
+| `src/app/order_complete.tsx`                                  | Trang xác nhận và hóa đơn mẫu, chưa liên kết với giao dịch thật.                                  |
+| `src/components/home/`                                        | Các component trang chủ, sử dụng StyleSheet React Native và ảnh mẫu trong `assets/images/shop/`.  |
+| `src/hooks/use-responsive-width*`                             | Hook lấy chiều rộng màn hình, có giá trị ban đầu ổn định khi render web.                          |
+| `assets/`                                                     | Icon ứng dụng, splash, ảnh demo Expo/React, icon tab và ảnh cửa hàng trong `assets/images/shop/`. |
+| `scripts/reset-project.js`                                    | Script khởi tạo lại mã mẫu; có thể di chuyển hoặc xóa mã và ảnh demo theo lựa chọn người chạy.    |
+| `AGENTS.md`                                                   | Quy tắc làm việc, tài liệu Expo và lệnh kiểm tra.                                                 |
 
 ## Mẫu website `template/`
 
 Mẫu HTML/CSS/JavaScript sử dụng Bootstrap, jQuery, Roboto và Font Awesome. `template/README.md` mô tả mẫu là mã nguồn mở theo giấy phép MIT. Các trang:
 
-| Trang | Nội dung mẫu |
-| --- | --- |
-| `index.html` | Trang chủ, banner và sản phẩm phổ biến. |
-| `store.html` | Danh sách sản phẩm cửa hàng. |
-| `search-result.html` | Danh sách kết quả tìm kiếm. |
-| `product-detail.html` | Thông tin, ảnh và đánh giá sản phẩm. |
-| `cart.html` | Giỏ hàng và liên kết thanh toán. |
-| `place-order.html` | Xem lại giỏ, thông tin liên hệ, giao hàng và thanh toán. |
-| `order_complete.html` | Thông báo thanh toán thành công. |
-| `signin.html`, `register.html` | Biểu mẫu đăng nhập và đăng ký. |
-| `dashboard.html` | Trang tài khoản mẫu. |
+| Trang                          | Nội dung mẫu                                             |
+| ------------------------------ | -------------------------------------------------------- |
+| `index.html`                   | Trang chủ, banner và sản phẩm phổ biến.                  |
+| `store.html`                   | Danh sách sản phẩm cửa hàng.                             |
+| `search-result.html`           | Danh sách kết quả tìm kiếm.                              |
+| `product-detail.html`          | Thông tin, ảnh và đánh giá sản phẩm.                     |
+| `cart.html`                    | Giỏ hàng và liên kết thanh toán.                         |
+| `place-order.html`             | Xem lại giỏ, thông tin liên hệ, giao hàng và thanh toán. |
+| `order_complete.html`          | Thông báo thanh toán thành công.                         |
+| `signin.html`, `register.html` | Biểu mẫu đăng nhập và đăng ký.                           |
+| `dashboard.html`               | Trang tài khoản mẫu.                                     |
 
 `template/css/` chứa Bootstrap, giao diện tùy chỉnh và responsive; `template/js/` chứa jQuery, Bootstrap và `script.js` cho dropdown, radio/checkbox và tooltip. `template/images/` chứa ảnh sản phẩm, banner, avatar, logo và thanh toán; `template/fonts/` chứa Roboto và Font Awesome. Nội dung sản phẩm và các biểu mẫu chủ yếu là dữ liệu/giao diện mẫu, chưa chứng minh có xử lý nghiệp vụ hoặc backend. Một số đường dẫn ảnh trong `dashboard.html` dùng `../images/` và cần kiểm tra khi sử dụng.
 
 ## Trạng thái chức năng
 
-Ứng dụng hiển thị trang chủ, cửa hàng, kết quả tìm kiếm, chi tiết sản phẩm, đăng nhập, đăng ký, giỏ hàng, đặt hàng và dashboard. Thẻ sản phẩm trang chủ tải tối đa tám sản phẩm từ DummyJSON và truyền ID, tên, giá, ảnh sang trang chi tiết; các tùy chọn và đánh giá trên trang này là mẫu. Store và tìm kiếm vẫn dùng danh sách mẫu riêng; liên kết chi tiết từ Store chưa truyền dữ liệu và hiển thị sản phẩm mẫu. Giỏ hàng mẫu được chia sẻ trong phiên giữa các màn hình, chưa lưu sau khi tải lại; trang đặt hàng phản ánh số lượng và tổng tạm tính, chưa tính thuế hoặc gửi đơn/thanh toán. Dashboard chỉ chứa dữ liệu ví dụ; theo dõi đơn hàng, đăng xuất và các mục tài khoản chưa hoạt động. Cửa hàng có lọc giá trên dữ liệu mẫu; danh mục, kích thước và thêm vào giỏ chưa kết nối dữ liệu. Xác thực chưa được kết nối nghiệp vụ.
+Ứng dụng hiển thị trang chủ, cửa hàng, kết quả tìm kiếm, chi tiết sản phẩm, đăng nhập, đăng ký, giỏ hàng, đặt hàng và dashboard. Thẻ sản phẩm trang chủ tải tối đa tám sản phẩm từ DummyJSON và truyền ID, tên, giá, ảnh sang trang chi tiết; các tùy chọn và đánh giá trên trang này là mẫu. Store và tìm kiếm vẫn dùng danh sách mẫu riêng; liên kết chi tiết từ Store chưa truyền dữ liệu và hiển thị sản phẩm mẫu. Giỏ hàng mẫu được chia sẻ trong phiên giữa các màn hình, chưa lưu sau khi tải lại; trang đặt hàng phản ánh số lượng và tổng tạm tính, chưa tính thuế hoặc gửi đơn/thanh toán. Dashboard chỉ chứa dữ liệu ví dụ; theo dõi đơn hàng, nút đăng xuất trong dashboard và các mục tài khoản chưa hoạt động. Cửa hàng có lọc giá trên dữ liệu mẫu; danh mục, kích thước và thêm vào giỏ chưa kết nối dữ liệu.
+
+Đăng ký và đăng nhập dùng Firebase Authentication với email và mật khẩu; cần bật phương thức Email/Password trong Firebase Console. Header theo dõi trạng thái đăng nhập, hiển thị tài khoản và cho phép đăng xuất. Các trường họ tên, giới tính, thành phố và quốc gia trên biểu mẫu đăng ký chưa được lưu; chức năng quên mật khẩu chưa được kết nối. Firebase mặc định lưu phiên trên web khi bộ nhớ trình duyệt khả dụng; ứng dụng chưa cấu hình AsyncStorage cho phiên Firebase trên Android/iOS.
 
 ## Chạy và kiểm tra
 
 Sau khi cài dependencies bằng `npm install`, chạy `npm start` hoặc `npx expo start`; có thể dùng `npm run android`, `npm run ios`, `npm run web`. Kiểm tra bằng `npx expo lint` và `npx tsc --noEmit`. Khi thêm thư viện Expo/native, tuân theo hướng dẫn trong `AGENTS.md` và dùng `npx expo install`.
 
 ## Lịch sử thay đổi
+
+- **16/12/2026:** Sửa mã hóa tiếng Việt và cập nhật trạng thái xác thực Firebase trong báo cáo.
+- **16/12/2026:** Kết nối đăng ký email và mật khẩu với Firebase Authentication, xử lý trạng thái gửi và lỗi; giữ các trường hồ sơ chưa được lưu.
 
 - **15/12/2026:** Giữ bố cục trang chi tiết sản phẩm mẫu; thay ID, tên, giá và ảnh bằng thông tin từ ProductCard khi có dữ liệu, đánh dấu lựa chọn và đánh giá là mẫu.
 - **15/12/2026:** Kết nối thẻ sản phẩm DummyJSON trang chủ tới trang chi tiết, truyền và hiển thị bốn trường ID, tên, giá, ảnh.
