@@ -24,22 +24,56 @@ function ProductCard({
   width: `${number}%`;
 }) {
   return (
+    // <View
+    //   nativeID={`home-product-${product.id}`}
+    //   style={[styles.cell, { width }]}
+    // >
+    //   <View style={styles.card}>
+    //     <Image
+    //       source={{ uri: product.thumbnail }}
+    //       accessibilityLabel={product.title}
+    //       contentFit="contain"
+    //       style={styles.image}
+    //     />
+    //     <View style={styles.info}>
+    //       <Text style={styles.name}>{product.title}</Text>
+    //       <Text style={styles.price}>${product.price.toFixed(2)}</Text>
+    //     </View>
+    //   </View>
+    // </View>
     <View
       nativeID={`home-product-${product.id}`}
       style={[styles.cell, { width }]}
     >
-      <View style={styles.card}>
-        <Image
-          source={{ uri: product.thumbnail }}
-          accessibilityLabel={product.title}
-          contentFit="contain"
-          style={styles.image}
-        />
-        <View style={styles.info}>
-          <Text style={styles.name}>{product.title}</Text>
-          <Text style={styles.price}>${product.price.toFixed(2)}</Text>
-        </View>
-      </View>
+      <Link
+        href={{
+          pathname: "/product-detail",
+          params: {
+            id: String(product.id),
+            title: product.title,
+            price: String(product.price),
+            thumbnail: product.thumbnail,
+          },
+        }}
+        asChild
+      >
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={`View details for ${product.title}`}
+          style={styles.card}
+        >
+          <Image
+            source={{ uri: product.thumbnail }}
+            accessibilityLabel={product.title}
+            contentFit="contain"
+            style={styles.image}
+          />
+          <View style={styles.info}>
+            <Text style={styles.name}>{product.title}</Text>
+            <Text style={styles.price}>${product.price.toFixed(2)}</Text>
+          </View>
+        </Pressable>
+      </Link>
     </View>
   );
 }

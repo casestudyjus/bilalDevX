@@ -1,54 +1,268 @@
-﻿import { Image } from 'expo-image';
-import { useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Image } from "expo-image";
+import { useLocalSearchParams } from "expo-router";
+import { useState } from "react";
+import {
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { HomeHeader } from '@/components/home/home-header';
-import { useResponsiveWidth } from '@/hooks/use-responsive-width';
+import { HomeHeader } from "@/components/home/home-header";
+import { useResponsiveWidth } from "@/hooks/use-responsive-width";
 
-const colors = ['Silver', 'Gray', 'Gold', 'Black'];
-const sizes = ['S', 'M', 'L', 'XL'];
+const colors = ["Silver", "Gray", "Gold", "Black"];
+const sizes = ["S", "M", "L", "XL"];
 
 export default function ProductDetailScreen() {
-  const [color, setColor] = useState('Gold');
-  const [size, setSize] = useState('M');
-  const [message, setMessage] = useState('');
+  // Nhận thông tin sản phẩm từ ProductCard trên trang chủ.
+  const { id, title, price, thumbnail } = useLocalSearchParams<{
+    id?: string;
+    title?: string;
+    price?: string;
+    thumbnail?: string;
+  }>();
+  const productPrice = Number(price);
+  const hasProduct =
+    typeof id === "string" &&
+    /^\d+$/.test(id) &&
+    typeof title === "string" &&
+    title.trim() !== "" &&
+    typeof price === "string" &&
+    price.trim() !== "" &&
+    Number.isFinite(productPrice) &&
+    productPrice >= 0 &&
+    typeof thumbnail === "string" &&
+    thumbnail.startsWith("https://");
+  const [color, setColor] = useState("Gold");
+  const [size, setSize] = useState("M");
+  const [message, setMessage] = useState("");
   const width = useResponsiveWidth();
-  const wide = Platform.OS !== 'web' && width >= 768;
+  const wide = Platform.OS !== "web" && width >= 768;
 
-  return <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
-    <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-      <HomeHeader />
-      <View style={styles.section}><View style={styles.container}>
-        <Text style={styles.sample}>Sample product details</Text>
-        <View nativeID="product-detail-card" style={[styles.card, wide && styles.cardWide]}>
-          <View nativeID="product-detail-gallery" style={[styles.gallery, wide && styles.column]}><Image source={require('../../assets/images/shop/items/12.jpg')} style={styles.image} contentFit="contain" accessibilityLabel="Off-White Odsy-1000 Low-Top Sneakers" /></View>
-          <View nativeID="product-detail-info" style={[styles.info, wide && styles.column]}>
-            <Text style={styles.title}>Off-White Odsy-1000 Low-Top Sneakers</Text>
-            <Text style={styles.price}>$815.00</Text>
-            <Text style={styles.description}>Virgil Abloh’s Off-White is a streetwear-inspired collection that continues to break away from the conventions of mainstream fashion. Made in Italy, these black and brown Odsy-1000 low-top sneakers.</Text>
-            <View style={styles.options}>
-              <Text style={styles.optionTitle}>Choose Color</Text>
-              <View accessibilityRole="radiogroup" style={styles.optionRow}>{colors.map(option => <Pressable key={option} accessibilityRole="radio" accessibilityState={{ checked: color === option }} onPress={() => setColor(option)} style={[styles.option, color === option && styles.optionSelected]}><Text style={styles.optionText}>{option}</Text></Pressable>)}</View>
-              <Text style={styles.optionTitle}>Select Size</Text>
-              <View accessibilityRole="radiogroup" style={styles.optionRow}>{sizes.map(option => <Pressable key={option} accessibilityRole="radio" accessibilityState={{ checked: size === option }} onPress={() => setSize(option)} style={[styles.option, size === option && styles.optionSelected]}><Text style={styles.optionText}>{option}</Text></Pressable>)}</View>
+  return (
+    <SafeAreaView style={styles.screen} edges={["top", "left", "right"]}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        keyboardShouldPersistTaps="handled"
+      >
+        <HomeHeader />
+        <View style={styles.section}>
+          <View style={styles.container}>
+            <Text style={styles.sample}>
+              {hasProduct ? `Product ID: ${id}` : "Sample product details"}
+            </Text>
+            <View
+              nativeID="product-detail-card"
+              style={[styles.card, wide && styles.cardWide]}
+            >
+              <View
+                nativeID="product-detail-gallery"
+                style={[styles.gallery, wide && styles.column]}
+              >
+                <Image
+                  source={
+                    hasProduct
+                      ? { uri: thumbnail }
+                      : require("../../assets/images/shop/items/12.jpg")
+                  }
+                  style={styles.image}
+                  contentFit="contain"
+                  accessibilityLabel={
+                    hasProduct ? title : "Off-White Odsy-1000 Low-Top Sneakers"
+                  }
+                />
+              </View>
+              <View
+                nativeID="product-detail-info"
+                style={[styles.info, wide && styles.column]}
+              >
+                <Text style={styles.title}>
+                  {hasProduct ? title : "Off-White Odsy-1000 Low-Top Sneakers"}
+                </Text>
+                <Text style={styles.price}>
+                  {hasProduct ? `$${productPrice.toFixed(2)}` : "$815.00"}
+                </Text>
+                <Text style={styles.description}>
+                  {hasProduct
+                    ? "Description is not available."
+                    : "Virgil Abloh’s Off-White is a streetwear-inspired collection that continues to break away from the conventions of mainstream fashion. Made in Italy, these black and brown Odsy-1000 low-top sneakers."}
+                </Text>
+                <View style={styles.options}>
+                  {hasProduct && (
+                    <Text style={styles.sample}>Sample options</Text>
+                  )}
+                  <Text style={styles.optionTitle}>Choose Color</Text>
+                  <View accessibilityRole="radiogroup" style={styles.optionRow}>
+                    {colors.map((option) => (
+                      <Pressable
+                        key={option}
+                        accessibilityRole="radio"
+                        accessibilityState={{ checked: color === option }}
+                        onPress={() => setColor(option)}
+                        style={[
+                          styles.option,
+                          color === option && styles.optionSelected,
+                        ]}
+                      >
+                        <Text style={styles.optionText}>{option}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                  <Text style={styles.optionTitle}>Select Size</Text>
+                  <View accessibilityRole="radiogroup" style={styles.optionRow}>
+                    {sizes.map((option) => (
+                      <Pressable
+                        key={option}
+                        accessibilityRole="radio"
+                        accessibilityState={{ checked: size === option }}
+                        onPress={() => setSize(option)}
+                        style={[
+                          styles.option,
+                          size === option && styles.optionSelected,
+                        ]}
+                      >
+                        <Text style={styles.optionText}>{option}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                </View>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() =>
+                    setMessage(
+                      "Adding products to the cart is not available yet.",
+                    )
+                  }
+                  style={styles.button}
+                >
+                  <Text style={styles.buttonText}>Add to cart</Text>
+                </Pressable>
+                {!!message && (
+                  <Text accessibilityRole="alert" style={styles.message}>
+                    {message}
+                  </Text>
+                )}
+              </View>
             </View>
-            <Pressable accessibilityRole="button" onPress={() => setMessage('Adding products to the cart is not available yet.')} style={styles.button}><Text style={styles.buttonText}>Add to cart</Text></Pressable>
-            {!!message && <Text accessibilityRole="alert" style={styles.message}>{message}</Text>}
+            <View nativeID="product-detail-reviews" style={styles.reviews}>
+              <Text style={styles.reviewsTitle}>
+                Customer Reviews{hasProduct ? " (sample)" : ""}
+              </Text>
+              <View style={styles.review}>
+                <View style={styles.reviewer}>
+                  <Image
+                    source={require("../../assets/images/shop/avatars/avatar1.jpg")}
+                    style={styles.avatar}
+                    contentFit="cover"
+                    accessibilityLabel="Mike John"
+                  />
+                  <View style={styles.reviewerText}>
+                    <Text style={styles.reviewerName}>Mike John</Text>
+                    <Text style={styles.date}>24.04.2020</Text>
+                  </View>
+                </View>
+                <Text style={styles.description}>
+                  Dummy comment Lorem ipsum dolor sit amet, consectetur
+                  adipisicing elit, sed do eiusmod tempor incididunt ut labore
+                  et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                  exercitation ullamco laboris nisi ut aliquip
+                </Text>
+              </View>
+            </View>
           </View>
         </View>
-        <View nativeID="product-detail-reviews" style={styles.reviews}>
-          <Text style={styles.reviewsTitle}>Customer Reviews</Text>
-          <View style={styles.review}><View style={styles.reviewer}><Image source={require('../../assets/images/shop/avatars/avatar1.jpg')} style={styles.avatar} contentFit="cover" accessibilityLabel="Mike John" /><View style={styles.reviewerText}><Text style={styles.reviewerName}>Mike John</Text><Text style={styles.date}>24.04.2020</Text></View></View><Text style={styles.description}>Dummy comment Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip</Text></View>
-        </View>
-      </View></View>
-    </ScrollView>
-  </SafeAreaView>;
+      </ScrollView>
+    </SafeAreaView>
+  );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#f8f9fa' }, scroll: { flexGrow: 1 }, section: { flex: 1, paddingHorizontal: 16, paddingVertical: 40, backgroundColor: '#f8f9fa' }, container: { width: '100%', maxWidth: 1140, alignSelf: 'center' }, sample: { color: '#6c757d', fontSize: 13, marginBottom: 10 },
-  card: { borderWidth: 1, borderColor: '#e4e4e4', borderRadius: 4, backgroundColor: '#fff', overflow: 'hidden' }, cardWide: { flexDirection: 'row' }, column: { flex: 1 }, gallery: { padding: 20, alignItems: 'center', justifyContent: 'center' }, image: { width: '100%', height: 380 }, info: { padding: 24, gap: 16, borderTopWidth: 1, borderColor: '#e4e4e4' }, title: { fontSize: 28, fontWeight: '600', color: '#212529' }, price: { fontSize: 24, color: '#212529', fontWeight: '600' }, description: { fontSize: 16, lineHeight: 24, color: '#212529' },
-  options: { borderTopWidth: 1, borderBottomWidth: 1, borderColor: '#e4e4e4', paddingVertical: 20, gap: 10 }, optionTitle: { fontSize: 16, fontWeight: '600', color: '#212529' }, optionRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginBottom: 10 }, option: { paddingVertical: 8, paddingHorizontal: 12, backgroundColor: '#f8f9fa', borderWidth: 1, borderColor: '#e4e4e4', borderRadius: 4 }, optionSelected: { backgroundColor: '#dae0e5', borderColor: '#b8c0c8' }, optionText: { color: '#212529', fontSize: 14 }, button: { alignSelf: 'flex-start', borderRadius: 4, backgroundColor: '#3167eb', paddingVertical: 10, paddingHorizontal: 16 }, buttonText: { color: '#fff', fontSize: 16 }, message: { color: '#6c757d', fontSize: 14 },
-  reviews: { marginTop: 24 }, reviewsTitle: { fontSize: 24, fontWeight: '600', color: '#212529', marginBottom: 16 }, review: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#e4e4e4', borderRadius: 4, padding: 20, gap: 16 }, reviewer: { flexDirection: 'row', alignItems: 'center', gap: 12 }, avatar: { width: 48, height: 48, borderRadius: 24 }, reviewerText: { flex: 1, flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }, reviewerName: { color: '#212529', fontSize: 16, fontWeight: '600' }, date: { color: '#6c757d', fontSize: 14 },
+  screen: { flex: 1, backgroundColor: "#f8f9fa" },
+  scroll: { flexGrow: 1 },
+  section: {
+    flex: 1,
+    paddingHorizontal: 16,
+    paddingVertical: 40,
+    backgroundColor: "#f8f9fa",
+  },
+  container: { width: "100%", maxWidth: 1140, alignSelf: "center" },
+  sample: { color: "#6c757d", fontSize: 13, marginBottom: 10 },
+  card: {
+    borderWidth: 1,
+    borderColor: "#e4e4e4",
+    borderRadius: 4,
+    backgroundColor: "#fff",
+    overflow: "hidden",
+  },
+  cardWide: { flexDirection: "row" },
+  column: { flex: 1 },
+  gallery: { padding: 20, alignItems: "center", justifyContent: "center" },
+  image: { width: "100%", height: 380 },
+  info: { padding: 24, gap: 16, borderTopWidth: 1, borderColor: "#e4e4e4" },
+  title: { fontSize: 28, fontWeight: "600", color: "#212529" },
+  price: { fontSize: 24, color: "#212529", fontWeight: "600" },
+  description: { fontSize: 16, lineHeight: 24, color: "#212529" },
+  options: {
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: "#e4e4e4",
+    paddingVertical: 20,
+    gap: 10,
+  },
+  optionTitle: { fontSize: 16, fontWeight: "600", color: "#212529" },
+  optionRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 4,
+    marginBottom: 10,
+  },
+  option: {
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    backgroundColor: "#f8f9fa",
+    borderWidth: 1,
+    borderColor: "#e4e4e4",
+    borderRadius: 4,
+  },
+  optionSelected: { backgroundColor: "#dae0e5", borderColor: "#b8c0c8" },
+  optionText: { color: "#212529", fontSize: 14 },
+  button: {
+    alignSelf: "flex-start",
+    borderRadius: 4,
+    backgroundColor: "#3167eb",
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+  },
+  buttonText: { color: "#fff", fontSize: 16 },
+  message: { color: "#6c757d", fontSize: 14 },
+  reviews: { marginTop: 24 },
+  reviewsTitle: {
+    fontSize: 24,
+    fontWeight: "600",
+    color: "#212529",
+    marginBottom: 16,
+  },
+  review: {
+    backgroundColor: "#fff",
+    borderWidth: 1,
+    borderColor: "#e4e4e4",
+    borderRadius: 4,
+    padding: 20,
+    gap: 16,
+  },
+  reviewer: { flexDirection: "row", alignItems: "center", gap: 12 },
+  avatar: { width: 48, height: 48, borderRadius: 24 },
+  reviewerText: {
+    flex: 1,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: 4,
+  },
+  reviewerName: { color: "#212529", fontSize: 16, fontWeight: "600" },
+  date: { color: "#6c757d", fontSize: 14 },
 });

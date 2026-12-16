@@ -1,6 +1,6 @@
 # Báo cáo đồ án TrinhHM_shop
 
-Cập nhật: 14/12/2026. Tài liệu mô tả trạng thái mã nguồn hiện có; các tính năng trong mẫu HTML không mặc nhiên là tính năng đã hoạt động trong ứng dụng.
+Cập nhật: 15/12/2026. Tài liệu mô tả trạng thái mã nguồn hiện có; các tính năng trong mẫu HTML không mặc nhiên là tính năng đã hoạt động trong ứng dụng.
 
 ## Tổng quan
 
@@ -29,7 +29,7 @@ TrinhHM_shop là ứng dụng Expo/React Native hướng tới Android, iOS và 
 | `src/contexts/sample-cart.tsx` | Trạng thái giỏ hàng mẫu dùng chung trong phiên giữa các màn hình. |
 | `src/app/store.tsx` | Trang cửa hàng mẫu với danh sách sản phẩm và lọc khoảng giá cục bộ. |
 | `src/app/search-result.tsx`, `src/screens/catalog-screen.tsx` | Kết quả tìm kiếm theo tên và giao diện danh sách dùng chung với Store. |
-| `src/app/product-detail.tsx` | Chi tiết sản phẩm mẫu, chọn màu/kích thước và hiển thị đánh giá. |
+| `src/app/product-detail.tsx` | Hiển thị ID, tên, giá và ảnh sản phẩm được truyền từ thẻ sản phẩm trang chủ. |
 | `src/app/dashboard.tsx` | Dashboard mẫu với thông tin giao hàng, thanh toán và sản phẩm trong đơn hàng. |
 | `src/app/order_complete.tsx` | Trang xác nhận và hóa đơn mẫu, chưa liên kết với giao dịch thật. |
 | `src/components/home/` | Các component trang chủ, sử dụng StyleSheet React Native và ảnh mẫu trong `assets/images/shop/`. |
@@ -58,7 +58,7 @@ Mẫu HTML/CSS/JavaScript sử dụng Bootstrap, jQuery, Roboto và Font Awesome
 
 ## Trạng thái chức năng
 
-Ứng dụng hiển thị trang chủ, cửa hàng, kết quả tìm kiếm, chi tiết sản phẩm, đăng nhập, đăng ký, giỏ hàng, đặt hàng và dashboard. Thẻ sản phẩm trang chủ tải tối đa tám sản phẩm từ DummyJSON, chưa liên kết đến chi tiết tương ứng. Store và tìm kiếm vẫn dùng danh sách mẫu riêng; các sản phẩm Store dẫn đến một trang chi tiết mẫu. Giỏ hàng mẫu được chia sẻ trong phiên giữa các màn hình, chưa lưu sau khi tải lại; trang đặt hàng phản ánh số lượng và tổng tạm tính, chưa tính thuế hoặc gửi đơn/thanh toán. Dashboard chỉ chứa dữ liệu ví dụ; theo dõi đơn hàng, đăng xuất và các mục tài khoản chưa hoạt động. Cửa hàng có lọc giá trên dữ liệu mẫu; danh mục, kích thước và thêm vào giỏ chưa kết nối dữ liệu. Xác thực chưa được kết nối nghiệp vụ.
+Ứng dụng hiển thị trang chủ, cửa hàng, kết quả tìm kiếm, chi tiết sản phẩm, đăng nhập, đăng ký, giỏ hàng, đặt hàng và dashboard. Thẻ sản phẩm trang chủ tải tối đa tám sản phẩm từ DummyJSON và truyền ID, tên, giá, ảnh sang trang chi tiết; các tùy chọn và đánh giá trên trang này là mẫu. Store và tìm kiếm vẫn dùng danh sách mẫu riêng; liên kết chi tiết từ Store chưa truyền dữ liệu và hiển thị sản phẩm mẫu. Giỏ hàng mẫu được chia sẻ trong phiên giữa các màn hình, chưa lưu sau khi tải lại; trang đặt hàng phản ánh số lượng và tổng tạm tính, chưa tính thuế hoặc gửi đơn/thanh toán. Dashboard chỉ chứa dữ liệu ví dụ; theo dõi đơn hàng, đăng xuất và các mục tài khoản chưa hoạt động. Cửa hàng có lọc giá trên dữ liệu mẫu; danh mục, kích thước và thêm vào giỏ chưa kết nối dữ liệu. Xác thực chưa được kết nối nghiệp vụ.
 
 ## Chạy và kiểm tra
 
@@ -66,6 +66,8 @@ Sau khi cài dependencies bằng `npm install`, chạy `npm start` hoặc `npx e
 
 ## Lịch sử thay đổi
 
+- **15/12/2026:** Giữ bố cục trang chi tiết sản phẩm mẫu; thay ID, tên, giá và ảnh bằng thông tin từ ProductCard khi có dữ liệu, đánh dấu lựa chọn và đánh giá là mẫu.
+- **15/12/2026:** Kết nối thẻ sản phẩm DummyJSON trang chủ tới trang chi tiết, truyền và hiển thị bốn trường ID, tên, giá, ảnh.
 - **14/12/2026:** Rà soát và gộp các chú thích trùng về attempt và việc tải lại sản phẩm.
 - **14/12/2026:** Làm rõ chú thích về kiểm tra yêu cầu bị hủy trong trường hợp tải thành công và gặp lỗi.
 - **14/12/2026:** Làm rõ chú thích về attempt, nút Try again và việc useEffect gọi lại API.
