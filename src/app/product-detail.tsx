@@ -20,6 +20,7 @@ const sizes = ["S", "M", "L", "XL"];
 export default function ProductDetailScreen() {
   // Nhận thông tin sản phẩm từ ProductCard trên trang chủ.
   const { id, title, price, thumbnail } = useLocalSearchParams<{
+    //non-required
     id?: string;
     title?: string;
     price?: string;
