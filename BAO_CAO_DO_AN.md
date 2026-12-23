@@ -1,6 +1,6 @@
 ﻿# Báo cáo đồ án TrinhHM_shop
 
-Cập nhật: 17/12/2026. Tài liệu mô tả trạng thái mã nguồn hiện có; các tính năng trong mẫu HTML không mặc nhiên là tính năng đã hoạt động trong ứng dụng.
+Cập nhật: 23/12/2026. Tài liệu mô tả trạng thái mã nguồn hiện có; các tính năng trong mẫu HTML không mặc nhiên là tính năng đã hoạt động trong ứng dụng.
 
 ## Tổng quan
 
@@ -22,16 +22,16 @@ TrinhHM_shop là ứng dụng Expo/React Native hướng tới Android, iOS và 
 | `src/app/_layout.tsx`                                         | Root stack của Expo Router, ẩn header mặc định.                                                   |
 | `src/app/+html.tsx`                                           | Tài liệu web server, đưa CSS responsive vào HTML ban đầu.                                         |
 | `src/app/index.tsx`                                           | Màn hình Home kết hợp header, banner, sản phẩm và footer.                                         |
-| `src/app/signin.tsx`                                          | Đăng nhập email và mật khẩu qua Firebase Authentication.                                         |
+| `src/app/signin.tsx`                                          | Đăng nhập email và mật khẩu qua Firebase Authentication.                                          |
 | `src/app/register.tsx`                                        | Đăng ký email và mật khẩu qua Firebase Authentication; có kiểm tra dữ liệu và thông báo kết quả.  |
 | `src/app/cart.tsx`                                            | Giỏ hàng mẫu, có thay đổi số lượng, xóa và tính tổng tạm thời; chưa kết nối thanh toán.           |
 | `src/app/place-order.tsx`                                     | Trang đặt hàng mẫu với thông tin liên hệ, giao hàng và lựa chọn thanh toán.                       |
-| `src/services/firebase.ts`                                    | Khởi tạo Firebase và xuất `auth` (Authentication) cùng `db` (Cloud Firestore) dùng chung. |
+| `src/services/firebase.ts`                                    | Khởi tạo Firebase Auth; native lưu phiên qua AsyncStorage, web dùng cơ chế mặc định.              |
 | `src/contexts/sample-cart.tsx`                                | Trạng thái giỏ hàng mẫu dùng chung trong phiên giữa các màn hình.                                 |
 | `src/app/store.tsx`                                           | Trang cửa hàng mẫu với danh sách sản phẩm và lọc khoảng giá cục bộ.                               |
 | `src/app/search-result.tsx`, `src/screens/catalog-screen.tsx` | Kết quả tìm kiếm theo tên và giao diện danh sách dùng chung với Store.                            |
 | `src/app/product-detail.tsx`                                  | Hiển thị ID, tên, giá và ảnh sản phẩm được truyền từ thẻ sản phẩm trang chủ.                      |
-| `src/app/product-detail-api.tsx`                              | Lấy chi tiết sản phẩm DummyJSON theo ID, có trạng thái tải, lỗi và thử lại.                        |
+| `src/app/product-detail-api.tsx`                              | Lấy chi tiết sản phẩm DummyJSON theo ID, có trạng thái tải, lỗi và thử lại.                       |
 | `src/app/dashboard.tsx`                                       | Dashboard mẫu với thông tin giao hàng, thanh toán và sản phẩm trong đơn hàng.                     |
 | `src/app/order_complete.tsx`                                  | Trang xác nhận và hóa đơn mẫu, chưa liên kết với giao dịch thật.                                  |
 | `src/components/home/`                                        | Các component trang chủ, sử dụng StyleSheet React Native và ảnh mẫu trong `assets/images/shop/`.  |
@@ -62,7 +62,7 @@ Mẫu HTML/CSS/JavaScript sử dụng Bootstrap, jQuery, Roboto và Font Awesome
 
 Ứng dụng hiển thị trang chủ, cửa hàng, kết quả tìm kiếm, chi tiết sản phẩm, đăng nhập, đăng ký, giỏ hàng, đặt hàng và dashboard. Thẻ sản phẩm trang chủ tải tối đa tám sản phẩm từ DummyJSON và truyền ID sang trang chi tiết API, nơi tải tên, giá, ảnh và mô tả bằng GET; các tùy chọn và đánh giá trên trang này là mẫu. Store và tìm kiếm vẫn dùng danh sách mẫu riêng; liên kết chi tiết từ Store chưa truyền dữ liệu và hiển thị sản phẩm mẫu. Giỏ hàng mẫu được chia sẻ trong phiên giữa các màn hình, chưa lưu sau khi tải lại; trang đặt hàng phản ánh số lượng và tổng tạm tính, chưa tính thuế hoặc gửi đơn/thanh toán. Dashboard chỉ chứa dữ liệu ví dụ; theo dõi đơn hàng, nút đăng xuất trong dashboard và các mục tài khoản chưa hoạt động. Cửa hàng có lọc giá trên dữ liệu mẫu; danh mục, kích thước và thêm vào giỏ chưa kết nối dữ liệu.
 
-Đăng ký và đăng nhập dùng Firebase Authentication với email và mật khẩu; cần bật phương thức Email/Password trong Firebase Console. Header theo dõi trạng thái đăng nhập, hiển thị tài khoản và cho phép đăng xuất. Các trường họ tên, giới tính, thành phố và quốc gia trên biểu mẫu đăng ký chưa được lưu; chức năng quên mật khẩu chưa được kết nối. Firebase mặc định lưu phiên trên web khi bộ nhớ trình duyệt khả dụng; ứng dụng chưa cấu hình AsyncStorage cho phiên Firebase trên Android/iOS.
+Đăng ký và đăng nhập dùng Firebase Authentication với email và mật khẩu; cần bật phương thức Email/Password trong Firebase Console. Header theo dõi trạng thái đăng nhập, hiển thị tài khoản và cho phép đăng xuất. Các trường họ tên, giới tính, thành phố và quốc gia trên biểu mẫu đăng ký chưa được lưu; chức năng quên mật khẩu chưa được kết nối. Firebase dùng cơ chế lưu phiên mặc định trên web và AsyncStorage trên Android/iOS; cần kiểm tra việc khôi phục trên thiết bị thực tế.
 
 ## Chạy và kiểm tra
 
@@ -70,6 +70,8 @@ Sau khi cài dependencies bằng `npm install`, chạy `npm start` hoặc `npx e
 
 ## Lịch sử thay đổi
 
+- **23/12/2026:** Viết lại ghi chú về `FirebaseError`, `getApp`, `getApps` và `initializeApp` để giải thích cách dùng trong mã hiện tại.
+- **23/12/2026:** Cấu hình Firebase Auth dùng AsyncStorage trên Android/iOS; tách cấu hình native và web để giữ phiên khi tải lại ứng dụng.
 - **22/12/2026:** Khởi tạo Cloud Firestore trên ứng dụng Firebase hiện có và xuất `db`. Chưa có màn hình nào đọc hoặc ghi dữ liệu qua Firestore.
 
 - **17/12/2026:** Thêm màn hình chi tiết lấy dữ liệu DummyJSON bằng GET theo ID, có trạng thái tải, lỗi và thử lại; thẻ sản phẩm trang chủ điều hướng đến màn hình mới.
