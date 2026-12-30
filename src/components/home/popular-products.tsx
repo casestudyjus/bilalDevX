@@ -47,12 +47,9 @@ function ProductCard({
     >
       <Link
         href={{
-          pathname: "/product-detail",
+          pathname: "/product-detail-api",
           params: {
             id: String(product.id),
-            title: product.title,
-            price: String(product.price),
-            thumbnail: product.thumbnail,
           },
         }}
         asChild

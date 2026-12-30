@@ -1,8 +1,9 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { FirebaseError, getApp, getApps, initializeApp } from "firebase/app";
 import * as FirebaseAuth from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
 import { Platform } from "react-native";
-
+//Không commit lên github nhờ gitignore
 const firebaseConfig = {
   apiKey: "AIzaSyAL7CDMwUlTA84G7Iel9wUegQYD71IWHV0",
   authDomain: "shop-36dd8.firebaseapp.com",
@@ -44,6 +45,7 @@ function createAuth() {
 }
 
 export const auth = createAuth();
+export const db = getFirestore(app);
 
 /*
   GHI CHÚ: FirebaseError, getApp, getApps và initializeApp

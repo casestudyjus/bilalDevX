@@ -1,4 +1,6 @@
 # Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+//Những API key sẽ để vào gitignore
+services/firebase.ts
 
 # dependencies
 node_modules/

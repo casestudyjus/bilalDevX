@@ -1,6 +1,6 @@
 ﻿# Báo cáo đồ án TrinhHM_shop
 
-Cập nhật: 23/12/2026. Tài liệu mô tả trạng thái mã nguồn hiện có; các tính năng trong mẫu HTML không mặc nhiên là tính năng đã hoạt động trong ứng dụng.
+Cập nhật: 30/12/2026. Tài liệu mô tả trạng thái mã nguồn hiện có; các tính năng trong mẫu HTML không mặc nhiên là tính năng đã hoạt động trong ứng dụng.
 
 ## Tổng quan
 
@@ -70,6 +70,8 @@ Sau khi cài dependencies bằng `npm install`, chạy `npm start` hoặc `npx e
 
 ## Lịch sử thay đổi
 
+- **30/12/2026:** Chuyển liên kết sản phẩm phổ biến sang trang chi tiết API và truyền ID để trang chi tiết tải sản phẩm tương ứng.
+- **28/12/2026:** Sửa màn hình demo Firestore: bọc chữ nút trong `Text`, hiển thị trạng thái lưu và lỗi, tránh nhấn lặp trong khi đang lưu.
 - **23/12/2026:** Viết lại ghi chú về `FirebaseError`, `getApp`, `getApps` và `initializeApp` để giải thích cách dùng trong mã hiện tại.
 - **23/12/2026:** Cấu hình Firebase Auth dùng AsyncStorage trên Android/iOS; tách cấu hình native và web để giữ phiên khi tải lại ứng dụng.
 - **22/12/2026:** Khởi tạo Cloud Firestore trên ứng dụng Firebase hiện có và xuất `db`. Chưa có màn hình nào đọc hoặc ghi dữ liệu qua Firestore.
