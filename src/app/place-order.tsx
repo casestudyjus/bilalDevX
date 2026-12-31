@@ -13,7 +13,7 @@ const countries = ['India', 'United States', 'France', 'Italy'];
 const money = (amount: number) => `$${amount.toFixed(2)}`;
 
 export default function PlaceOrderScreen() {
-  const { items } = useSampleCart();
+  const { items, authReady, signedIn, cartStatus } = useSampleCart();
   const width = useResponsiveWidth();
   const wide = Platform.OS !== 'web' && width >= 768;
   const [form, setForm] = useState({ firstName: '', lastName: '', phone: '+998', email: '', state: '', street: '', building: '', house: '', postalCode: '', zip: '' });
@@ -29,7 +29,11 @@ export default function PlaceOrderScreen() {
   }
 
   function placeOrder() {
-    if (!items.length) setMessage('Your sample cart is empty.');
+    if (!authReady || (signedIn && cartStatus === 'loading')) setMessage('Please wait for your cart to load.');
+    else if (!signedIn) setMessage('Please sign in to use your cart.');
+    else if (cartStatus === 'error') setMessage('Could not load your cart. Please return to the cart and try again.');
+    else if (!items.length) setMessage('Your cart is empty.');
+    else if (items.some(item => !item.available)) setMessage('Remove unavailable products from your cart before checkout.');
     else if (!form.firstName.trim() || !form.lastName.trim() || !form.phone.trim() || !form.email.trim() || !form.state.trim() || !form.street.trim()) setMessage('Please complete your contact information and required delivery fields.');
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) setMessage('Please enter a valid email address.');
     else setMessage('This is a sample checkout. No order was placed and no payment was made.');
@@ -42,7 +46,7 @@ export default function PlaceOrderScreen() {
         <Text style={styles.note}>Sample checkout · no order or payment will be submitted</Text>
         <View nativeID="checkout-layout" style={[styles.layout, wide && styles.layoutWide]}>
           <View nativeID="checkout-main" style={[styles.main, wide && styles.mainWide]}>
-            <View style={styles.card}><Text style={styles.title}>Review cart</Text>{items.length ? <View style={styles.products}>{items.map(item => <View key={item.id} style={styles.product}><Image source={item.image} style={styles.image} contentFit="contain" accessibilityLabel={item.name} /><View style={styles.productText}><Text style={styles.text}>{item.name}</Text><Text style={styles.muted}>{item.quantity} × {money(item.price)} = {money(item.quantity * item.price)}</Text></View></View>)}</View> : <Text style={styles.muted}>Your sample cart is empty.</Text>}<Link href="/cart" style={styles.link}>Edit cart</Link></View>
+            <View style={styles.card}><Text style={styles.title}>Review cart</Text>{!authReady || (signedIn && cartStatus === 'loading') ? <Text style={styles.muted}>Loading your cart...</Text> : !signedIn ? <Text style={styles.muted}>Please sign in to use your cart.</Text> : cartStatus === 'error' ? <Text style={styles.muted}>Could not load your cart.</Text> : items.length ? <View style={styles.products}>{items.map(item => <View key={item.id} style={styles.product}>{item.available && <Image source={{ uri: item.thumbnail }} style={styles.image} contentFit="contain" accessibilityLabel={item.title} />}<View style={styles.productText}><Text style={styles.text}>{item.title}</Text><Text style={styles.muted}>{item.available ? `${item.quantity} × ${money(item.price)} = ${money(item.quantity * item.price)}` : 'Remove this product from your cart.'}</Text></View></View>)}</View> : <Text style={styles.muted}>Your cart is empty.</Text>}<Link href="/cart" style={styles.link}>Edit cart</Link></View>
             <View style={styles.card}><Text style={styles.title}>Contact info</Text><View style={styles.fields}>{field('First name', 'firstName')}{field('Last name', 'lastName')}{field('Phone', 'phone')}{field('Email', 'email', 'example@gmail.com')}</View></View>
             <View style={styles.card}><Text style={styles.title}>Delivery info</Text><View style={styles.fields}>
               <View style={styles.field}><Text style={styles.label}>Country*</Text><Pressable accessibilityRole="button" accessibilityLabel={`Country: ${country}`} accessibilityState={{ expanded: countryOpen }} onPress={() => setCountryOpen(value => !value)} style={styles.select}><Text style={styles.text}>{country}</Text><Text style={styles.text}>▾</Text></Pressable>{countryOpen && <View style={styles.countryOptions}>{countries.map(option => <Pressable key={option} accessibilityRole="button" accessibilityState={{ selected: country === option }} onPress={() => { setCountry(option); setCountryOpen(false); }} style={styles.countryOption}><Text style={styles.text}>{option}</Text></Pressable>)}</View>}</View>

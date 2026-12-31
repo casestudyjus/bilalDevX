@@ -1,6 +1,6 @@
 ﻿# Báo cáo đồ án TrinhHM_shop
 
-Cập nhật: 30/12/2026. Tài liệu mô tả trạng thái mã nguồn hiện có; các tính năng trong mẫu HTML không mặc nhiên là tính năng đã hoạt động trong ứng dụng.
+Cập nhật: 31/12/2026. Tài liệu mô tả trạng thái mã nguồn hiện có; các tính năng trong mẫu HTML không mặc nhiên là tính năng đã hoạt động trong ứng dụng.
 
 ## Tổng quan
 
@@ -24,10 +24,10 @@ TrinhHM_shop là ứng dụng Expo/React Native hướng tới Android, iOS và 
 | `src/app/index.tsx`                                           | Màn hình Home kết hợp header, banner, sản phẩm và footer.                                         |
 | `src/app/signin.tsx`                                          | Đăng nhập email và mật khẩu qua Firebase Authentication.                                          |
 | `src/app/register.tsx`                                        | Đăng ký email và mật khẩu qua Firebase Authentication; có kiểm tra dữ liệu và thông báo kết quả.  |
-| `src/app/cart.tsx`                                            | Giỏ hàng mẫu, có thay đổi số lượng, xóa và tính tổng tạm thời; chưa kết nối thanh toán.           |
+| `src/app/cart.tsx`                                            | Giỏ hàng sản phẩm API, có thay đổi số lượng, xóa và tính tổng tạm thời; chưa kết nối thanh toán. |
 | `src/app/place-order.tsx`                                     | Trang đặt hàng mẫu với thông tin liên hệ, giao hàng và lựa chọn thanh toán.                       |
 | `src/services/firebase.ts`                                    | Khởi tạo Firebase Auth; native lưu phiên qua AsyncStorage, web dùng cơ chế mặc định.              |
-| `src/contexts/sample-cart.tsx`                                | Trạng thái giỏ hàng mẫu dùng chung trong phiên giữa các màn hình.                                 |
+| `src/contexts/sample-cart.tsx`                                | Đọc và cập nhật giỏ hàng trên Firestore theo UID, dùng chung giữa các màn hình.                  |
 | `src/app/store.tsx`                                           | Trang cửa hàng mẫu với danh sách sản phẩm và lọc khoảng giá cục bộ.                               |
 | `src/app/search-result.tsx`, `src/screens/catalog-screen.tsx` | Kết quả tìm kiếm theo tên và giao diện danh sách dùng chung với Store.                            |
 | `src/app/product-detail.tsx`                                  | Hiển thị ID, tên, giá và ảnh sản phẩm được truyền từ thẻ sản phẩm trang chủ.                      |
@@ -60,7 +60,33 @@ Mẫu HTML/CSS/JavaScript sử dụng Bootstrap, jQuery, Roboto và Font Awesome
 
 ## Trạng thái chức năng
 
-Ứng dụng hiển thị trang chủ, cửa hàng, kết quả tìm kiếm, chi tiết sản phẩm, đăng nhập, đăng ký, giỏ hàng, đặt hàng và dashboard. Thẻ sản phẩm trang chủ tải tối đa tám sản phẩm từ DummyJSON và truyền ID sang trang chi tiết API, nơi tải tên, giá, ảnh và mô tả bằng GET; các tùy chọn và đánh giá trên trang này là mẫu. Store và tìm kiếm vẫn dùng danh sách mẫu riêng; liên kết chi tiết từ Store chưa truyền dữ liệu và hiển thị sản phẩm mẫu. Giỏ hàng mẫu được chia sẻ trong phiên giữa các màn hình, chưa lưu sau khi tải lại; trang đặt hàng phản ánh số lượng và tổng tạm tính, chưa tính thuế hoặc gửi đơn/thanh toán. Dashboard chỉ chứa dữ liệu ví dụ; theo dõi đơn hàng, nút đăng xuất trong dashboard và các mục tài khoản chưa hoạt động. Cửa hàng có lọc giá trên dữ liệu mẫu; danh mục, kích thước và thêm vào giỏ chưa kết nối dữ liệu.
+Ứng dụng hiển thị trang chủ, cửa hàng, kết quả tìm kiếm, chi tiết sản phẩm, đăng nhập, đăng ký, giỏ hàng, đặt hàng và dashboard. Thẻ sản phẩm trang chủ tải tối đa tám sản phẩm từ DummyJSON và truyền ID sang trang chi tiết API, nơi tải tên, giá, ảnh và mô tả bằng GET; các tùy chọn và đánh giá trên trang này là mẫu. Người dùng đăng nhập có thể thêm sản phẩm API vào Firestore tại `carts/{uid}/items/{productId}`; mỗi document chứa `id` và `quantity`, còn tên, giá và ảnh được tải từ DummyJSON. Khi sản phẩm không còn trên API, giỏ cho phép xóa sản phẩm và không cho tiếp tục checkout; lỗi API hiển thị thông báo thử lại. Giỏ được tải lại theo tài khoản; việc cập nhật dùng transaction và cần kết nối mạng. Cần cấu hình Firestore Security Rules cho subcollection; chưa xác minh cấu hình và thao tác với Firestore thực tế. Store và tìm kiếm vẫn dùng danh sách mẫu riêng; liên kết chi tiết từ Store chưa truyền dữ liệu và hiển thị sản phẩm mẫu. Trang đặt hàng phản ánh số lượng và tổng tạm tính, chưa tính thuế hoặc gửi đơn/thanh toán. Dashboard chỉ chứa dữ liệu ví dụ; theo dõi đơn hàng, nút đăng xuất trong dashboard và các mục tài khoản chưa hoạt động. Cửa hàng có lọc giá trên dữ liệu mẫu; danh mục và kích thước chưa kết nối dữ liệu.
+
+### Cài đặt Firestore Security Rules cho giỏ hàng
+
+Firestore Security Rules quy định ai được đọc hoặc ghi dữ liệu. Giỏ hàng của ứng dụng có cấu trúc `carts/{userId}/items/{productId}`, trong đó `userId` là UID của tài khoản Firebase Authentication.
+
+Các bước thực hiện trong Firebase Console:
+
+1. Mở [Firebase Console](https://console.firebase.google.com/) và chọn project `shop-36dd8`.
+2. Chọn **Build → Firestore Database**. Nếu chưa có database, tạo Cloud Firestore database theo hướng dẫn trên màn hình.
+3. Mở tab **Rules** của database ứng dụng đang sử dụng.
+4. Trong phần `match /databases/{database}/documents` của Rules hiện tại, thêm đoạn sau. Giữ các quy tắc đang cần cho những collection khác:
+
+```firestore
+match /carts/{userId} {
+  match /items/{productId} {
+    allow read, write: if request.auth != null && request.auth.uid == userId;
+  }
+}
+```
+
+5. Kiểm tra bằng **Rules Playground / simulator** trước khi lưu: thử đọc và ghi `carts/UID_A/items/1` với UID đăng nhập `UID_A` (được phép), UID `UID_B` (bị từ chối), và khi không đăng nhập (bị từ chối). Có thể thay `UID_A` và `UID_B` bằng UID tài khoản thực tế hoặc UID ví dụ.
+6. Nhấn **Publish** để áp dụng Rules. Sau đó đăng nhập vào ứng dụng, thêm sản phẩm, F5 và kiểm tra giỏ; đăng nhập tài khoản khác để kiểm tra giỏ riêng.
+
+Giải thích: `request.auth != null` yêu cầu người dùng đăng nhập; `request.auth.uid == userId` yêu cầu UID người dùng khớp với UID trong đường dẫn giỏ. `read` cho phép đọc và `write` cho phép thêm, sửa, xóa sản phẩm. Rules trên áp dụng cho document trong subcollection `items`; Rules của document cha không tự áp dụng xuống subcollection.
+
+Rules hiện tại trên Firebase chưa được kiểm tra hoặc thay đổi từ dự án này. Nếu còn một quy tắc khác khớp cùng đường dẫn và cho phép truy cập rộng hơn, yêu cầu vẫn có thể được phép; cần kiểm tra toàn bộ Rules. Đoạn trên chỉ giới hạn theo tài khoản, chưa kiểm tra tính hợp lệ của các trường. Giá hiển thị được lấy từ API và cần được xác minh ở server trước khi thanh toán thật. Tham khảo [hướng dẫn Firestore Security Rules](https://firebase.google.com/docs/firestore/security/get-started).
 
 Đăng ký và đăng nhập dùng Firebase Authentication với email và mật khẩu; cần bật phương thức Email/Password trong Firebase Console. Header theo dõi trạng thái đăng nhập, hiển thị tài khoản và cho phép đăng xuất. Các trường họ tên, giới tính, thành phố và quốc gia trên biểu mẫu đăng ký chưa được lưu; chức năng quên mật khẩu chưa được kết nối. Firebase dùng cơ chế lưu phiên mặc định trên web và AsyncStorage trên Android/iOS; cần kiểm tra việc khôi phục trên thiết bị thực tế.
 
@@ -70,6 +96,14 @@ Sau khi cài dependencies bằng `npm install`, chạy `npm start` hoặc `npx e
 
 ## Lịch sử thay đổi
 
+- **31/12/2026:** Giữ thông tin sản phẩm đã tải trong phiên giỏ hàng để thay đổi số lượng không xóa giao diện và gọi lại toàn bộ API; thông tin được tải lại khi ứng dụng hoặc bộ theo dõi giỏ khởi tạo lại.
+- **31/12/2026:** Cập nhật mô tả giỏ hàng sau khi dữ liệu cũ đã được xóa thủ công.
+- **31/12/2026:** Chỉ lưu ID và số lượng sản phẩm trong Firestore; tải tên, giá, ảnh từ DummyJSON khi hiển thị giỏ và xử lý sản phẩm không còn tồn tại.
+- **30/12/2026:** Bổ sung hướng dẫn cấu hình, kiểm tra và xuất bản Firestore Security Rules cho giỏ hàng.
+- **30/12/2026:** Bỏ tự chuyển mảng giỏ hàng cũ; ứng dụng đọc trực tiếp subcollection `items`.
+- **30/12/2026:** Chuyển sản phẩm giỏ hàng sang subcollection `carts/{uid}/items/{productId}`; tự chuyển mảng cũ bằng transaction và cập nhật hướng dẫn Firestore Rules.
+- **30/12/2026:** Chuyển giỏ hàng sang document Firestore `carts/{uid}`, theo dõi thay đổi và cập nhật bằng transaction; bổ sung trạng thái tải, lỗi và hướng dẫn quy tắc truy cập.
+- **30/12/2026:** Thêm sản phẩm API vào giỏ khi đã đăng nhập, tách giỏ tạm theo tài khoản; cập nhật màn hình giỏ và xem lại giỏ để dùng ID, tên, giá, ảnh và số lượng.
 - **30/12/2026:** Chuyển liên kết sản phẩm phổ biến sang trang chi tiết API và truyền ID để trang chi tiết tải sản phẩm tương ứng.
 - **28/12/2026:** Sửa màn hình demo Firestore: bọc chữ nút trong `Text`, hiển thị trạng thái lưu và lỗi, tránh nhấn lặp trong khi đang lưu.
 - **23/12/2026:** Viết lại ghi chú về `FirebaseError`, `getApp`, `getApps` và `initializeApp` để giải thích cách dùng trong mã hiện tại.

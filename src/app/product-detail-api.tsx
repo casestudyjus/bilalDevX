@@ -1,5 +1,5 @@
 import { Image } from "expo-image";
-import { useLocalSearchParams } from "expo-router";
+import { Link, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -13,6 +13,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { HomeHeader } from "@/components/home/home-header";
+import { useSampleCart } from "@/contexts/sample-cart";
 import { useResponsiveWidth } from "@/hooks/use-responsive-width";
 
 type Product = {
@@ -27,6 +28,7 @@ const colors = ["Silver", "Gray", "Gold", "Black"];
 const sizes = ["S", "M", "L", "XL"];
 
 export default function ProductDetailScreen() {
+  const { addItem, authReady, signedIn, saving, cartStatus, retryCart } = useSampleCart();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const [product, setProduct] = useState<Product | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">(
@@ -74,6 +76,29 @@ export default function ProductDetailScreen() {
   const [message, setMessage] = useState("");
   const width = useResponsiveWidth();
   const wide = Platform.OS !== "web" && width >= 768;
+
+  async function handleAddToCart(product: Product) {
+    if (!authReady) {
+      setMessage("Checking your sign-in status...");
+      return;
+    }
+    if (!signedIn) {
+      setMessage("Please sign in to add products to your cart.");
+      return;
+    }
+    if (cartStatus !== "ready") {
+      setMessage(cartStatus === "loading" ? "Loading your cart..." : "Could not load your cart. Please try again.");
+      return;
+    }
+    setMessage("Saving to your cart...");
+    try {
+      await addItem(product.id);
+      setMessage("Added to your cart.");
+    } catch (error) {
+      console.error("Không thêm được sản phẩm:", error);
+      setMessage("Could not add to your cart. Check your connection and Firestore permissions.");
+    }
+  }
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right"]}>
@@ -178,19 +203,25 @@ export default function ProductDetailScreen() {
                     </View>
                     <Pressable
                       accessibilityRole="button"
-                      onPress={() =>
-                        setMessage(
-                          "Adding products to the cart is not available yet.",
-                        )
-                      }
+                      disabled={saving}
+                      accessibilityState={{ disabled: saving }}
+                      onPress={() => handleAddToCart(product)}
                       style={styles.button}
                     >
-                      <Text style={styles.buttonText}>Add to cart</Text>
+                      <Text style={styles.buttonText}>{saving ? "Saving..." : "Add to cart"}</Text>
                     </Pressable>
                     {!!message && (
                       <Text accessibilityRole="alert" style={styles.message}>
                         {message}
                       </Text>
+                    )}
+                    {authReady && !signedIn && message !== "" && (
+                      <Link href="/signin" style={styles.signInLink}>Sign in</Link>
+                    )}
+                    {signedIn && cartStatus === "error" && (
+                      <Pressable accessibilityRole="button" onPress={retryCart}>
+                        <Text style={styles.signInLink}>Try loading cart again</Text>
+                      </Pressable>
                     )}
                   </View>
                 </View>
@@ -293,6 +324,7 @@ const styles = StyleSheet.create({
   },
   buttonText: { color: "#fff", fontSize: 16 },
   message: { color: "#6c757d", fontSize: 14 },
+  signInLink: { color: "#3167eb", fontSize: 14 },
   reviews: { marginTop: 24 },
   reviewsTitle: {
     fontSize: 24,
